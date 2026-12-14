@@ -1,4 +1,4 @@
-import httpx
+import niquests as ni
 
 from aiommost.channels.client import ChannelsClient
 from aiommost.posts.client import PostClient
@@ -7,12 +7,11 @@ from aiommost.users.client import UsersClient
 
 
 class MattermostClient:
-
     def __init__(self, host: str, token: str, verify: bool | str = True) -> None:
         self.token = token
         self.verify = verify
 
-        self.session = httpx.AsyncClient(
+        self.session = ni.AsyncSession(
             base_url=f"{host}/api/v4",
             headers={
                 "Authorization": f"Bearer {token}",
@@ -27,4 +26,4 @@ class MattermostClient:
         self.users = UsersClient(self.session)
 
     async def close(self) -> None:
-        await self.session.aclose()
+        await self.session.close()

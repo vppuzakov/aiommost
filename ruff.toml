@@ -6,6 +6,7 @@ select = ["ALL"]
 ignore = [
   "ANN002",  # disable: missing annotation for args
   "ANN003",  # disable: missing annotation for kwargs
+  "CPY",     # disable: copyright notice
   "D100",    # disable: missing docstring from public module
   "D101",    # disable: missing docstring in public class
   "D102",    # disable: missing docstring in public method
@@ -20,7 +21,8 @@ ignore = [
   "FIX002",  # disable: fix todo comments
   "N806",    # disable: uppercase variable names
   "PD901",   # disable: allow df name
-  "PLR0913",
+  "PLR0913", # disable: too many arguments
+  "PLR0917", # disable: too many arguments
   "RUF001",
   "RUF002",  # disable: cyrillic symbols not allowed
   "S608",

@@ -15,6 +15,11 @@ def pytest_make_parametrize_id(config, val):
     return repr(val)
 
 
+@pytest.fixture(scope="session", autouse=True)
+def anyio_backend():
+    return "asyncio", {"use_uvloop": True}
+
+
 @pytest.fixture
 def not_existing_id(faker):
     return faker.uuid4()

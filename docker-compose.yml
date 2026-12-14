@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:14
+    image: postgres:17
     env_file: .env
     networks:
       - mmost
@@ -14,9 +14,19 @@ services:
       - 8074:8074
       - 8075:8075
     volumes:
-      - ./mattermost/config:/mattermost/config
+      - mmconfig:/mattermost/config
     networks:
       - mmost
+
+
+volumes:
+  mmconfig:
+    name: mmconfig
+    driver: local
+    driver_opts:
+      type: none
+      device: mattermost/config
+      o: bind
 
 
 networks:

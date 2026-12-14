@@ -1,5 +1,5 @@
-import orjson
-from httpx import Response, codes
+import niquests as ni
+import pydantic_core as pc
 
 
 class ClientError(Exception):
@@ -17,9 +17,9 @@ class BadRequestError(ClientError):
         self.detailed = detailed
 
 
-def validate(response: Response) -> None:
-    if response.status_code in {codes.BAD_REQUEST, codes.NOT_FOUND}:
-        error = orjson.loads(response.content)
+def validate(response: ni.Response) -> None:
+    if response.status_code in {400, 404} and response.content:
+        error = pc.from_json(response.content)
         raise BadRequestError(
             code=error["id"],
             request_id=error.get("request_id"),

@@ -1,15 +1,14 @@
 from typing import Any
 
-import orjson
-from httpx import AsyncClient
+import niquests as ni
+import pydantic_core as pc
 
 from aiommost import errors
 from aiommost.posts.schemas import Post
 
 
 class PostClient:
-
-    def __init__(self, session: AsyncClient) -> None:
+    def __init__(self, session: ni.AsyncSession) -> None:
         self.session = session
 
     async def create(
@@ -30,8 +29,10 @@ class PostClient:
             "props": props,
         }
 
-        response = await self.session.post(url, content=orjson.dumps(request))
+        response = await self.session.post(url, data=pc.to_json(request))
         errors.validate(response)
+        if not response.content:
+            raise errors.ClientError
 
-        post = orjson.loads(response.content)
+        post = pc.from_json(response.content)
         return Post(**post)
