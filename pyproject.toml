@@ -7,7 +7,7 @@ name = "aiommost"
 dynamic = ["version"]
 description = "Mattermost client"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 keywords = [
     "mattermost",
@@ -26,10 +26,11 @@ classifiers=[
     'License :: OSI Approved :: BSD License',
     'Programming Language :: Python',
     'Programming Language :: Python :: 3 :: Only',
-    'Programming Language :: Python :: 3.10',
     'Programming Language :: Python :: 3.11',
     'Programming Language :: Python :: 3.12',
     'Programming Language :: Python :: 3.13',
+    'Programming Language :: Python :: 3.14',
+    'Programming Language :: Python :: 3.15',
     'Operating System :: OS Independent',
     "Topic :: Internet",
     "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
@@ -41,17 +42,18 @@ classifiers=[
     "Typing :: Typed",
 ]
 dependencies = [
-    "orjson",
-    "httpx",
-    "pydantic>2,<3",
+    "niquests>3,<4",
+    "pydantic>=2,<3",
 ]
 
 [project.optional-dependencies]
 test = [
+    "anyio",
+    "uvloop",
     "coverage[toml]>=6.5",
     "faker",
+    "niquests-mock>=0.5.1,<1",
     "pytest",
-    "pytest-asyncio>=0.21.1",
     "pytest-clarity>=1.0.1",
     "pytest-coverage>=0.0",
     "pytest-dotenv>=0.5.2",
@@ -65,9 +67,8 @@ lint = [
 ]
 
 dev = [
-  "python-lsp-server[all]",
-  "ruff-lsp",
-  "pylsp-mypy",
+    "zuban",
+    "rich",
 ]
 
 
@@ -80,7 +81,7 @@ Issues = "https://github.com/vppuzakov/aiommost/issues"
 path = "aiommost/__init__.py"
 
 [tool.hatch.envs.default]
-python = "3.10"
+python = "3.11"
 type = "virtual"
 
 [tool.hatch.envs.test]
@@ -99,7 +100,7 @@ cov = [
 ]
 
 [[tool.hatch.envs.test.matrix]]
-python = ["3.10", "3.11", "3.12", "3.13"]
+python = ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
 
 [tool.hatch.envs.lint]
@@ -122,7 +123,7 @@ all = [
 
 
 [tool.hatch.envs.dev]
-python = "3.10"
+python = "3.11"
 path = ".venv"
 features = ["lint", "test", "dev"]
 

@@ -18,12 +18,13 @@ channel = await client.channels.direct(user.uid, user.uid)
 
 Main dependencies:
 
-- `httpx`
+- `niquests`
 - `pydantic`
 
 Developer dependencies:
 
 - `mypy`
+- `zuban`
 - `ruff`
 - `pytest`
 
